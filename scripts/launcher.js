@@ -6,13 +6,6 @@
 
     const DISCORD_URL = 'https://discord.gg/NyKuZk6Vv6';
     const GUIDE_URL = 'https://loaderbot.github.io/faq.html#instalacja';
-    const SITE_URL = 'https://loaderbot.github.io/';
-    const HIDE_KEY = 'lb_tm_hidden_until';
-
-    try {
-        const hiddenUntil = Number(localStorage.getItem(HIDE_KEY) || 0);
-        if (hiddenUntil > Date.now()) return;
-    } catch (_) {}
 
     const style = document.createElement('style');
     style.id = 'lb-tm-style';
@@ -293,27 +286,6 @@
         .lb-tm-btn-secondary:hover {
             border-color: var(--border-hover);
         }
-        .lb-tm-foot {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-top: auto;
-        }
-        .lb-tm-foot a {
-            color: var(--accent-pink);
-            text-decoration: none;
-        }
-        .lb-tm-hide-btn {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-size: 11px;
-            cursor: pointer;
-            text-decoration: underline;
-            padding: 0;
-        }
     `;
     document.head.appendChild(style);
 
@@ -361,10 +333,6 @@
                     <a class="lb-tm-btn-primary" href="${DISCORD_URL}" target="_blank" rel="noopener">Dołącz na Discord &amp; Odbierz Licencję ↗</a>
                     <a class="lb-tm-btn-secondary" href="${GUIDE_URL}" target="_blank" rel="noopener">Instrukcja instalacji</a>
                 </div>
-                <div class="lb-tm-foot">
-                    <span>Strona: <a href="${SITE_URL}" target="_blank" rel="noopener">loaderbot.github.io</a></span>
-                    <button class="lb-tm-hide-btn" id="lb-tm-hide-24h" type="button">Nie pokazuj przez 24h</button>
-                </div>
             </div>
         </div>
     `;
@@ -374,10 +342,6 @@
         wrap.classList.toggle('minimized');
     });
     document.getElementById('lb-tm-close').addEventListener('click', () => {
-        wrap.remove();
-    });
-    document.getElementById('lb-tm-hide-24h').addEventListener('click', () => {
-        try { localStorage.setItem(HIDE_KEY, String(Date.now() + 86400000)); } catch (_) {}
         wrap.remove();
     });
 
