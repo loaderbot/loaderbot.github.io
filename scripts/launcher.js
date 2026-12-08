@@ -78,6 +78,7 @@
         }
         #lb-tm-wrapper.minimized .lb-tm-header {
             margin-bottom: 0;
+            cursor: pointer;
         }
         .lb-tm-brand-row {
             display: flex;
@@ -360,10 +361,11 @@
         wrap.remove();
     });
 
-    let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+    let dragging = false, moved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
     const startDrag = (e) => {
         if (e.target.closest('button, a')) return;
         dragging = true;
+        moved = false;
         const rect = wrap.getBoundingClientRect();
         wrap.style.transform = 'none';
         wrap.style.left = rect.left + 'px';
@@ -375,8 +377,16 @@
     };
     document.getElementById('lb-tm-drag-side').addEventListener('mousedown', startDrag);
     document.getElementById('lb-tm-drag-top').addEventListener('mousedown', startDrag);
+    document.getElementById('lb-tm-drag-side').addEventListener('click', () => {
+        if (!moved && wrap.classList.contains('minimized')) {
+            wrap.classList.remove('minimized');
+        }
+    });
     window.addEventListener('mousemove', (e) => {
         if (!dragging) return;
+        if (Math.abs(e.clientX - startX) > 4 || Math.abs(e.clientY - startY) > 4) {
+            moved = true;
+        }
         wrap.style.left = Math.max(0, origLeft + (e.clientX - startX)) + 'px';
         wrap.style.top = Math.max(0, origTop + (e.clientY - startY)) + 'px';
     });
