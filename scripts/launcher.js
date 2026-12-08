@@ -46,6 +46,10 @@
         #lb-tm-wrapper.minimized {
             width: auto;
             height: auto;
+            cursor: pointer;
+        }
+        #lb-tm-wrapper.minimized * {
+            cursor: pointer;
         }
         #lb-tm-wrapper.minimized .lb-tm-main,
         #lb-tm-wrapper.minimized .lb-tm-nav,
@@ -354,10 +358,12 @@
     `;
     document.body.appendChild(wrap);
 
-    document.getElementById('lb-tm-min').addEventListener('click', () => {
+    document.getElementById('lb-tm-min').addEventListener('click', (e) => {
+        e.stopPropagation();
         wrap.classList.toggle('minimized');
     });
-    document.getElementById('lb-tm-close').addEventListener('click', () => {
+    document.getElementById('lb-tm-close').addEventListener('click', (e) => {
+        e.stopPropagation();
         wrap.remove();
     });
 
@@ -375,16 +381,22 @@
         origLeft = rect.left;
         origTop = rect.top;
     };
+    wrap.addEventListener('mousedown', (e) => {
+        if (wrap.classList.contains('minimized')) {
+            startDrag(e);
+        }
+    });
     document.getElementById('lb-tm-drag-side').addEventListener('mousedown', startDrag);
     document.getElementById('lb-tm-drag-top').addEventListener('mousedown', startDrag);
-    document.getElementById('lb-tm-drag-side').addEventListener('click', () => {
-        if (!moved && wrap.classList.contains('minimized')) {
+    wrap.addEventListener('click', (e) => {
+        if (wrap.classList.contains('minimized') && !moved) {
+            e.stopPropagation();
             wrap.classList.remove('minimized');
         }
     });
     window.addEventListener('mousemove', (e) => {
         if (!dragging) return;
-        if (Math.abs(e.clientX - startX) > 4 || Math.abs(e.clientY - startY) > 4) {
+        if (Math.abs(e.clientX - startX) > 6 || Math.abs(e.clientY - startY) > 6) {
             moved = true;
         }
         wrap.style.left = Math.max(0, origLeft + (e.clientX - startX)) + 'px';
