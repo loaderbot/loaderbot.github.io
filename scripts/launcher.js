@@ -6,6 +6,7 @@
 
     const DISCORD_URL = 'https://discord.gg/NyKuZk6Vv6';
     const GUIDE_URL = 'https://loaderbot.github.io/faq.html#instalacja';
+    const SITE_URL = 'https://loaderbot.github.io/';
 
     const style = document.createElement('style');
     style.id = 'lb-tm-style';
@@ -286,6 +287,17 @@
         .lb-tm-btn-secondary:hover {
             border-color: var(--border-hover);
         }
+        .lb-tm-foot {
+            display: flex;
+            align-items: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: auto;
+        }
+        .lb-tm-foot a {
+            color: var(--accent-pink);
+            text-decoration: none;
+        }
     `;
     document.head.appendChild(style);
 
@@ -332,6 +344,9 @@
                 <div class="lb-tm-actions">
                     <a class="lb-tm-btn-primary" href="${DISCORD_URL}" target="_blank" rel="noopener">Dołącz na Discord &amp; Odbierz Licencję ↗</a>
                     <a class="lb-tm-btn-secondary" href="${GUIDE_URL}" target="_blank" rel="noopener">Instrukcja instalacji</a>
+                </div>
+                <div class="lb-tm-foot">
+                    <a href="${SITE_URL}" target="_blank" rel="noopener">loaderbot.github.io</a>
                 </div>
             </div>
         </div>
